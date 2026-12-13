@@ -38,11 +38,11 @@ The model works like a weather forecast for your PC. It takes a look at the last
    
 4. **Fit:** The trained model predicts one step ahead across all of the collected data, always from real readings. This is the "fitted" line, which shows how closely the model follows the history.
    
-5. **Forecast:** Starting from the window just before the newest reading, the model predicts a step, adds a little noise, slides it into the window, and repeats `future` times. The noise keeps the forecast from following a single smooth line. Each step builds on earlier guesses, so errors compound and the far end of the forecast is the least reliable part.
+5. **Forecast:** Starting from the window just before the newest reading, the model predicts a step, adds a little noise, slides it into the window, and repeats `future` times. The noise keeps the forecast from following a single smooth line. Each step builds on earlier guesses, so errors compound and the far end of the forecast is the least reliable.
 
 ## Configuration
 
-### Monitor arguments
+### Monitor
 
 You can customize how the monitor runs by passing arguments to `pipeline\monitor.bat`:
 
@@ -58,9 +58,9 @@ For example:
 pipeline\monitor.bat --interval 2 --duration 300
 ```
 
-### Training and forecast
+### Forecast
 
-Parameters live in `config.yaml`:
+Data and training parameters live inside `config.yaml`:
 
 ```yaml
 data:
@@ -83,7 +83,7 @@ inference:
 
 ## Usage
 
-### 1. Collect data
+### 1. Collect Data
 
 ```bash
 pipeline/monitor.bat
@@ -93,7 +93,7 @@ The monitor samples for 60 seconds by default and creates `data/data.csv`, conta
 
 See [Configuration](#configuration) to change how long and how often the monitor samples.
 
-### 2. Train and forecast
+### 2. Train & Forecast
 
 The CSV needs more rows than `window_size`, and a longer collection run gives the model more to learn from.
 
