@@ -86,7 +86,7 @@ inference:
 ### 1. Collect data
 
 ```bash
-pipeline\monitor.bat
+pipeline/monitor.bat
 ```
 
 The monitor samples for 60 seconds by default and creates `data/data.csv`, containing timestamp, CPU (%) and memory (MB).

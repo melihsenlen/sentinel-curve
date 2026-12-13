@@ -1,8 +1,7 @@
-from architecture.curve import Curve
-from architecture.data import DataReader
-from architecture.model import SentinelCurve
-from architecture.config import Config
-
+from forecast.curve import Curve
+from forecast.data import DataReader
+from forecast.model import SentinelCurve
+from forecast.config import Config
 
 if __name__ == "__main__":
     config = Config()
