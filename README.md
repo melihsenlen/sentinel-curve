@@ -105,7 +105,7 @@ python -m pipeline.run
 
 This trains the model and then runs the forecast in the same run, creating `data/predictions.csv`. The model isn't saved, so every run trains a fresh one on the current data.
 
-### 3. See the results
+### 3. Results
 
 Open `analysis.ipynb` to see your own machine's curves :)
 
