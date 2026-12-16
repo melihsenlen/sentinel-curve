@@ -26,7 +26,7 @@ pip install -r requirements.txt
 
 This installs PyTorch, pandas, NumPy, Matplotlib, scikit-learn, PyYAML and Jupyter.
 
-## Forecasting the Load
+## Forecasting The Load
 
 The model works like a weather forecast for your PC. It takes a look at the last few readings, predicts the next one, then keeps on going from its own guesses.
 
@@ -52,15 +52,9 @@ You can customize how the monitor runs by passing arguments to `pipeline\monitor
 | `--duration` | `60` | Total run time, in seconds. A negative value runs until you stop it. |
 | `--output` | `data/data.csv` | Path of the CSV file the measurements are saved to. |
 
-For example:
-
-```bash
-pipeline\monitor.bat --interval 2 --duration 300
-```
-
 ### Forecast
 
-Data and training parameters live inside `config.yaml`:
+Data and training arguments live inside `config.yaml`:
 
 ```yaml
 data:
@@ -79,8 +73,6 @@ inference:
   noise: 0.005
 ```
 
-`noise` is the standard deviation of the noise added at each forecast step, in the model's scaled 0 to 1 space.
-
 ## Usage
 
 ### 1. Collect Data
@@ -88,16 +80,9 @@ inference:
 ```bash
 pipeline/monitor.bat
 ```
-
-The monitor samples for 60 seconds by default and creates `data/data.csv`, containing timestamp, CPU (%) and memory (MB).
-
-See [Configuration](#configuration) to change how long and how often the monitor samples.
+The monitor samples for 60 seconds by default and creates `data/data.csv`, containing timestamp, CPU (%) and memory (MB). See [Configuration](#configuration) to change how long and how often the monitor samples.
 
 ### 2. Train & Forecast
-
-The CSV needs more rows than `window_size`, and a longer collection run gives the model more to learn from.
-
-From the repository root:
 
 ```bash
 python -m pipeline.run
