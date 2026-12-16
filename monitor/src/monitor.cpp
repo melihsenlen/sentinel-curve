@@ -26,7 +26,7 @@ double cpuUsage() {
     ULONGLONG total = diffKernel + diffUser;
     if (total == 0) return 0;
 
-    double cpu = (static_cast<double>(total) - diffIdle) * 100.0 / total;
+    double cpu = (static_cast<double>(total) - diffIdle) * 100 / total;
 
     if (cpu < 0)   cpu = 0;
     if (cpu > 100) cpu = 100;

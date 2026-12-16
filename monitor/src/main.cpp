@@ -6,6 +6,7 @@
 #include <string>
 #include <cstdlib>
 #include <filesystem>
+#include <iomanip>
 
 
 int main(int argc, char* argv[]) {
@@ -51,6 +52,7 @@ int main(int argc, char* argv[]) {
     sentinel::sample(); // primes the cpu counters, result discarded
 
     int elapsed = 0;
+    std::cout << "----------------------+------------------+----------------------\n";
     while (duration < 0 || elapsed < duration) {
         std::this_thread::sleep_for(std::chrono::seconds(interval));
         if (duration > 0) elapsed += interval;
@@ -60,18 +62,18 @@ int main(int argc, char* argv[]) {
         out << sentinel::csv(s) << "\n";
         out.flush();
 
-        std::cout 
-            << "Timestamp: " << s.timestamp
-            << " | CPU: "    << s.cpu << "%"
-            << " | Memory: " << s.memory << " MB"
-            << std::endl;
+        std::cout
+            << "Timestamp: " << std::right << std::setw(10) << s.timestamp << " | "
+            << "CPU: "       << std::right << std::setw(10) << s.cpu       << "% | "
+            << "Memory: "    << std::right << std::setw(10)  << s.memory    << " MB\n";
     }
     out.close();
 
     std::cout 
-        << "Duration: "    << duration
-        << " | Interval: " << interval
-        << " | Saved: "    << output
-        << std::endl;
+        << "----------------------+------------------+----------------------\n"
+        << "Duration: " << std::left  << std::setw(11)  << duration << " | "
+        << "Interval: " << std::right << std::setw(6)   << interval << " | "
+        << "Saved: "    << output     << "\n";
+
     return 0;
 }
