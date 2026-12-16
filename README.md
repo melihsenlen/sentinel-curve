@@ -75,14 +75,14 @@ inference:
 
 ## Usage
 
-### 1. Collect Data
+### Collect Data
 
 ```bash
 pipeline/monitor.bat
 ```
 The monitor samples for 60 seconds by default and creates `data/data.csv`, containing timestamp, CPU (%) and memory (MB). See [Configuration](#configuration) to change how long and how often the monitor samples.
 
-### 2. Train & Forecast
+### Train & Forecast
 
 ```bash
 python -m pipeline.run
@@ -90,7 +90,7 @@ python -m pipeline.run
 
 This trains the model and then runs the forecast in the same run, creating `data/predictions.csv`. The model isn't saved, so every run trains a fresh one on the current data.
 
-### 3. Results
+### Results
 
 Open `analysis.ipynb` to see your own machine's curves :)
 
