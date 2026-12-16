@@ -26,23 +26,23 @@ pip install -r requirements.txt
 
 This installs PyTorch, pandas, NumPy, Matplotlib, scikit-learn, PyYAML and Jupyter.
 
-## How the Curve is Shaped
+## Forecasting the Load
 
-It works like a weather forecast for your PC. It takes a look at the last few readings, predicts the next one, then keeps on going from its own predictions.
+The model works like a weather forecast for your PC. It takes a look at the last few readings, predicts the next one, then keeps on going from its own guesses.
 
-1. **Collect:** The monitor reads system-wide CPU usage (%) and used physical memory (MB) through the Windows API, once per `--interval`, and writes each reading to a CSV with its timestamp.
+1. **Collect:** The monitor reads system-wide CPU usage (%) and used physical memory (MB) through the Windows API, once per `--interval`, and writes each reading to a CSV.
    
-2. **Prepare:** Each column is scaled to the 0 to 1 range. A sliding window of `window_size` consecutive readings becomes the input, and the reading right after it becomes the target. With the defaults, five readings predict the sixth.
+2. **Prepare:** Each column is scaled to the 0 to 1 range. A sliding window of `window_size` consecutive readings becomes the input, and the reading right after it becomes the target.
    
-3. **Train:** An LSTM reads each window, and a linear layer turns its last output into the next CPU and memory pair. It's trained for `epochs` with mean squared error and Adam.
+3. **Train:** An LSTM reads each window, and a linear layer turns its last output into the next CPU and memory pair. The network is trained for `epochs` with mean squared error and Adam.
    
 4. **Fit:** The trained model predicts one step ahead across all of the collected data, always from real readings. This is the "fitted" line, which shows how closely the model follows the history.
    
-5. **Forecast:** Starting from the last real window, the model predicts a step, adds a little noise, slides it into the window, and repeats `future` times. The noise keeps the forecast from following a single smooth line. Each step builds on earlier guesses, so errors compound and the far end of the forecast is the least reliable part.
+5. **Forecast:** Starting from the window just before the newest reading, the model predicts a step, adds a little noise, slides it into the window, and repeats `future` times. The noise keeps the forecast from following a single smooth line. Each step builds on earlier guesses, so errors compound and the far end of the forecast is the least reliable.
 
 ## Configuration
 
-### Monitor arguments
+### Monitor
 
 You can customize how the monitor runs by passing arguments to `pipeline\monitor.bat`:
 
@@ -58,9 +58,9 @@ For example:
 pipeline\monitor.bat --interval 2 --duration 300
 ```
 
-### Training and forecast
+### Forecast
 
-Parameters live in `config.yaml`:
+Data and training parameters live inside `config.yaml`:
 
 ```yaml
 data:
@@ -83,7 +83,7 @@ inference:
 
 ## Usage
 
-### 1. Collect data
+### 1. Collect Data
 
 ```bash
 pipeline/monitor.bat
@@ -93,7 +93,7 @@ The monitor samples for 60 seconds by default and creates `data/data.csv`, conta
 
 See [Configuration](#configuration) to change how long and how often the monitor samples.
 
-### 2. Train and forecast
+### 2. Train & Forecast
 
 The CSV needs more rows than `window_size`, and a longer collection run gives the model more to learn from.
 
@@ -105,7 +105,7 @@ python -m pipeline.run
 
 This trains the model and then runs the forecast in the same run, creating `data/predictions.csv`. The model isn't saved, so every run trains a fresh one on the current data.
 
-### 3. See the results
+### 3. Results
 
 Open `analysis.ipynb` to see your own machine's curves :)
 
