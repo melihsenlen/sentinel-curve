@@ -62,10 +62,9 @@ class Curve:
 
     def save(self, predictions: np.ndarray):
         df = pd.DataFrame(predictions, columns=["cpu", "memory"])
-        df.insert(0, "timestep", range(len(df)))
 
         historical     = len(predictions) - self.config.inference["future"]
-        df["forecast"] = df["timestep"] >= historical
+        df["forecast"] = df.index >= historical
 
         output = self.config.predictions()
         output.parent.mkdir(parents=True, exist_ok=True)
