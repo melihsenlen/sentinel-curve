@@ -45,7 +45,7 @@ IF ERRORLEVEL 1 (
     EXIT /B 1
 )
 
-ECHO Building the monitor...
+ECHO Waiting for the monitor...
 g++ -std=c++17 -I"%SCRIPT_DIR%..\monitor\include" "%SCRIPT_DIR%..\monitor\src\main.cpp" "%SCRIPT_DIR%..\monitor\src\monitor.cpp" -o "%SCRIPT_DIR%..\monitor\build\monitor.exe"
 IF ERRORLEVEL 1 (
     ECHO Build failed.
