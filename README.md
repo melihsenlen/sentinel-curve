@@ -59,7 +59,7 @@ Data and training arguments live inside `config.yaml`:
 ```yaml
 data:
   window: 10 # number of past time steps to use for prediction
-  path: "samples/data.csv"
+  path: "data/data.csv"
 
 training:
   batch: 10
@@ -69,7 +69,7 @@ training:
 inference:
   future: 60 # number of future time steps to predict
   noise: 0.005
-  path: "samples/predictions.csv"
+  path: "data/predictions.csv"
 ```
 
 ## Usage
