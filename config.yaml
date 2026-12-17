@@ -1,14 +1,13 @@
 data:
-  window_size: 5 # number of past time steps to use for prediction
-
-  data_path: "data/data.csv"
-  predictions_path: "data/predictions.csv"
+  window: 10 # number of past time steps to use for prediction
+  path: "samples/data.csv"
 
 training:
-  batch_size: 10
+  batch: 10
   epochs: 50
   lr: 0.001
 
 inference:
   future: 60 # number of future time steps to predict
   noise: 0.005
+  path: "samples/predictions.csv"

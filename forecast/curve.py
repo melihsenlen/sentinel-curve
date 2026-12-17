@@ -12,12 +12,12 @@ class Curve:
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.model  = model.to(self.device)
 
-        print(f"Reading: {self.config.data['data_path']}")
+        print(f"Reading: {self.config.inputs()}")
 
     def train(self):
         dataloader = DataLoader(
             TensorDataset(torch.from_numpy(self.X), torch.from_numpy(self.y)), # dataset
-            self.config.training["batch_size"], # batch_size
+            self.config.training["batch"], # batch_size
             True # shuffle
         )
 
@@ -27,20 +27,20 @@ class Curve:
 
         self.model.train()
         for epoch in range(epochs):
-            total_loss = 0
+            total = 0
+
             for Xb, yb in dataloader:
                 Xb, yb = Xb.to(self.device), yb.to(self.device)
-
                 loss = criterion(self.model(Xb), yb)
                 loss.backward()
                 optimizer.step()
                 optimizer.zero_grad()
-                total_loss += loss.item() * Xb.size(0)
+                total += loss.item() * Xb.size(0)
 
-            print(f"Epoch {epoch + 1:>2}/{epochs} | Loss: {total_loss / len(dataloader.dataset):8.6f}")
+            print(f"Epoch {epoch + 1:>2}/{epochs} | Loss: {total / len(dataloader.dataset):8.6f}")
 
     def predict(self) -> np.ndarray:
-        future = self.config.inference["future"]
+        future = (self.config.inference["future"] + self.config.data["window"])
         noise  = self.config.inference["noise"]
 
         self.model.eval()
@@ -52,11 +52,12 @@ class Curve:
 
             sequence = self.X[-1].copy()
             for _ in range(future):
-                seq_tensor = torch.from_numpy(sequence[np.newaxis]).float().to(self.device)
-                step = self.model(seq_tensor).cpu().numpy()[0]
-                step += np.random.normal(scale=noise, size=step.shape)
+                tensor = torch.from_numpy(sequence[np.newaxis]).float().to(self.device)
+                step = self.model(tensor).cpu().numpy()[0]
+                step += np.random.normal(scale=noise, size=step.shape) # noise
                 predictions.append(step)
                 sequence = np.vstack([sequence[1:], step])
+
         return self.reader.inverse(np.array(predictions))
 
     def save(self, predictions: np.ndarray):

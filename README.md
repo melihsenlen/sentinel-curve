@@ -32,7 +32,7 @@ The model works like a weather forecast for your PC. It takes a look at the last
 
 1. **Collect:** The monitor reads system-wide CPU usage (%) and used physical memory (MB) through the Windows API, once per `--interval`, and writes each reading to a CSV.
    
-2. **Prepare:** Each column is scaled to the 0 to 1 range. A sliding window of `window_size` consecutive readings becomes the input, and the reading right after it becomes the target.
+2. **Prepare:** Each column is scaled to the 0 to 1 range. A sliding window size of `window` consecutive readings becomes the input, and the reading right after it becomes the target.
    
 3. **Train:** An LSTM reads each window, and a linear layer turns its last output into the next CPU and memory pair. The network is trained for `epochs` with mean squared error and Adam.
    
@@ -44,7 +44,7 @@ The model works like a weather forecast for your PC. It takes a look at the last
 
 ### Monitor
 
-You can customize how the monitor runs by passing arguments to `pipeline\monitor.bat`:
+You can customize how the monitor runs by passing arguments when running `pipeline\monitor.bat`:
 
 | Argument | Default | Description |
 |----------|---------|-------------|
@@ -58,19 +58,18 @@ Data and training arguments live inside `config.yaml`:
 
 ```yaml
 data:
-  window_size: 5 # number of past time steps to use for prediction
-
-  data_path: "data/data.csv"
-  predictions_path: "data/predictions.csv"
+  window: 10 # number of past time steps to use for prediction
+  path: "samples/data.csv"
 
 training:
-  batch_size: 10
+  batch: 10
   epochs: 50
   lr: 0.001
 
 inference:
   future: 60 # number of future time steps to predict
   noise: 0.005
+  path: "samples/predictions.csv"
 ```
 
 ## Usage
@@ -94,7 +93,7 @@ This trains the model and then runs the forecast in the same run, creating `data
 
 Open `analysis.ipynb` to see your own machine's curves :)
 
-<img src="samples/example.png" width="1024">
+<img src="samples/_output.png" width="1024">
 
 ## License
 
